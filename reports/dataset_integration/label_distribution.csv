@@ -1,0 +1,15 @@
+dataset,label_type,label_code,count,unit,share_pct,notes
+paderborn_k001,operating_condition_healthy_only,K001_N09_M07_F10,20,recordings,25.0,All 80 recordings belong to healthy bearing K001.
+paderborn_k001,operating_condition_healthy_only,K001_N15_M01_F10,20,recordings,25.0,All 80 recordings belong to healthy bearing K001.
+paderborn_k001,operating_condition_healthy_only,K001_N15_M07_F04,20,recordings,25.0,All 80 recordings belong to healthy bearing K001.
+paderborn_k001,operating_condition_healthy_only,K001_N15_M07_F10,20,recordings,25.0,All 80 recordings belong to healthy bearing K001.
+bacha_pmsm_raw_adc,fdd_inverter_class,F0,4295,samples,39.43,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F1,692,samples,6.35,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F2,1122,samples,10.3,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F3,407,samples,3.74,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F4,341,samples,3.13,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F5,412,samples,3.78,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F6,854,samples,7.84,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F7,1735,samples,15.93,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+bacha_pmsm_raw_adc,fdd_inverter_class,F8,1034,samples,9.49,Inverter open/short-circuit or half-bridge overheat class (15V PMSM drive).
+prototype_synthetic_healthy,synthetic_baseline,SYNTHETIC_HEALTHY,500,samples,100.0,Synthetic Gaussian data; not real motor measurements.

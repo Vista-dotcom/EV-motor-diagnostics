@@ -115,6 +115,12 @@ MOTOR_READINGS_FILE = DATA_DIR / "motor_readings.csv"
 
 ANOMALY_LOG_FILE = DATA_DIR / "anomaly_logs.csv"
 
+LIVE_DIR = DATA_DIR / "live"
+
+LIVE_DB_PATH = LIVE_DIR / "motorguard.db"
+
+LIVE_LOG_FILE = LIVE_DIR / "live_logger.log"
+
 
 # ==========================================
 # MACHINE LEARNING CONFIGURATION
@@ -124,7 +130,35 @@ MODEL_FILE = MODELS_DIR / "anomaly_model.pkl"
 
 SCALER_FILE = MODELS_DIR / "scaler.pkl"
 
-ANOMALY_CONTAMINATION = 0.03
+MODEL_V2_FILE = MODELS_DIR / "anomaly_model_v2.pkl"
+
+SCALER_V2_FILE = MODELS_DIR / "scaler_v2.pkl"
+
+USE_LIVE_MODEL = False
+
+ANOMALY_CONTAMINATION = 0.005
+
+# Live 4-sensor feature set (no temperature_c, no humidity, no power_w)
+LIVE_SENSOR_FIELDS = [
+    "voltage_v",
+    "current_a",
+    "rpm",
+    "vibration_rms_g",
+]
+
+LIVE_FEATURE_WINDOW = 10
+
+LIVE_FEATURE_COLUMNS = (
+    list(LIVE_SENSOR_FIELDS)
+    + [
+        f"{sensor}_rolling_mean_{LIVE_FEATURE_WINDOW}"
+        for sensor in LIVE_SENSOR_FIELDS
+    ]
+    + [
+        f"{sensor}_rolling_std_{LIVE_FEATURE_WINDOW}"
+        for sensor in LIVE_SENSOR_FIELDS
+    ]
+)
 
 
 # ==========================================

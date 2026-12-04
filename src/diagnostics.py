@@ -11,7 +11,8 @@ from src.config import (
 def generate_diagnostic(
     reading,
     ai_prediction=None,
-    anomaly_score=None
+    anomaly_score=None,
+    thresholds=None
 ):
     """
     Interpret sensor readings and AI predictions.
@@ -30,9 +31,10 @@ def generate_diagnostic(
     if not isinstance(reading, dict):
         raise TypeError("Reading must be a dictionary.")
 
-    # Validate required sensor fields
+    # Validate required sensor fields (temperature_c is optional when DS18B20 is absent)
+    core_fields = ["rpm", "vibration_rms_g", "voltage_v", "current_a"]
     missing = [
-        field for field in SENSOR_FIELDS
+        field for field in core_fields
         if field not in reading
     ]
 
@@ -43,7 +45,7 @@ def generate_diagnostic(
 
     values = {}
 
-    for field in SENSOR_FIELDS:
+    for field in core_fields:
         try:
             value = float(reading[field])
         except (TypeError, ValueError):
@@ -58,6 +60,19 @@ def generate_diagnostic(
 
         values[field] = value
 
+    if reading.get("temperature_c") is not None:
+        try:
+            temp_val = float(reading["temperature_c"])
+        except (TypeError, ValueError):
+            raise ValueError("Invalid value for temperature_c")
+        if not math.isfinite(temp_val):
+            raise ValueError("Non-finite value for temperature_c")
+        values["temperature_c"] = temp_val
+    else:
+        values["temperature_c"] = None
+
+    limits = thresholds if thresholds is not None else DEMO_THRESHOLDS
+
     findings = []
     recommendations = []
 
@@ -65,7 +80,7 @@ def generate_diagnostic(
     # 1. RPM ANALYSIS
     # ====================================
 
-    if values["rpm"] < DEMO_THRESHOLDS["rpm_min"]:
+    if values["rpm"] < limits["rpm_min"]:
 
         findings.append(
             "Motor RPM is below the demonstration threshold."
@@ -81,7 +96,7 @@ def generate_diagnostic(
 
     if (
         values["vibration_rms_g"]
-        > DEMO_THRESHOLDS["vibration_max_g"]
+        > limits["vibration_max_g"]
     ):
 
         findings.append(
@@ -97,8 +112,8 @@ def generate_diagnostic(
     # ====================================
 
     if (
-        values["temperature_c"]
-        > DEMO_THRESHOLDS["temperature_max_c"]
+        values["temperature_c"] is not None
+        and values["temperature_c"] > limits["temperature_max_c"]
     ):
 
         findings.append(
@@ -115,7 +130,7 @@ def generate_diagnostic(
 
     voltage = values["voltage_v"]
 
-    if voltage < DEMO_THRESHOLDS["voltage_min_v"]:
+    if voltage < limits["voltage_min_v"]:
 
         findings.append(
             "Supply voltage is below the demonstration range."
@@ -125,7 +140,7 @@ def generate_diagnostic(
             "Check the power supply, battery condition and wiring."
         )
 
-    elif voltage > DEMO_THRESHOLDS["voltage_max_v"]:
+    elif voltage > limits["voltage_max_v"]:
 
         findings.append(
             "Supply voltage is above the demonstration range."
@@ -141,7 +156,7 @@ def generate_diagnostic(
 
     if (
         values["current_a"]
-        > DEMO_THRESHOLDS["current_max_a"]
+        > limits["current_max_a"]
     ):
 
         findings.append(

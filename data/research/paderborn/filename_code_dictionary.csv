@@ -1,0 +1,9 @@
+identifier,filename_position,meaning_or_status,verification_status,evidence_reference_and_location,confidence,caveat
+N09,condition token N09_M07_F10,rotational speed = 900 rpm,VERIFIED,"[2] operating-condition table: N09_M07_F10, rotational speed column",high,Do not map to CSV F09 or a fault code.
+N15,condition token N15_*,rotational speed = 1500 rpm,VERIFIED,"[2] operating-condition table: N15_M07_F10, N15_M01_F10 and N15_M07_F04",high,Paderborn condition prefix only.
+M01,condition token N15_M01_F10,load torque = 0.1 Nm,VERIFIED,"[2] operating-condition table: N15_M01_F10, load torque column",high,Paderborn condition prefix only.
+M07,condition token *_M07_*,load torque = 0.7 Nm,VERIFIED,"[2] operating-condition table: N15_M07_F10, N09_M07_F10 and N15_M07_F04",high,Paderborn condition prefix only.
+F04,condition token N15_M07_F04,radial force = 400 N,VERIFIED,"[2] operating-condition table: N15_M07_F04, radial force column",high,"This F token is radial force, not CSV FDD."
+F10,condition token *_F10,radial force = 1000 N,VERIFIED,"[2] operating-condition table: *_F10 conditions, radial force column",high,"This F token is radial force, not CSV FDD."
+K001,bearing token after condition,bearing identifier; Table 8 classifies K001 healthy; supplied profile says IBU 6203 deep-groove ball bearing,PARTLY VERIFIED,[3] Table 8; [12] page 1,high for bearing ID/healthy/type; letter K expansion UNKNOWN,Do not claim what letter K expands to.
+_1…_20,terminal numeric suffix,"UNKNOWN; likely measurement sequence by position and 20-per-condition design, but suffix semantics not explicitly defined",UNKNOWN,[1] states 20 measurements/condition and gives filename example ending _1; no explicit suffix definition,unknown,Preserve exact original suffix; do not treat as independent-run identifier without creator confirmation.
